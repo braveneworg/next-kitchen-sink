@@ -1,10 +1,10 @@
 # Agent & Contributor Guidelines
 
-Last updated: 2026-10-10
+Last updated: 2026-12-20
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -83,14 +83,14 @@ before continuing, so it never happens again.
 
 Versions track `package.json` — update this block when they change.
 
-- TypeScript 7 (strict), Node 24 and pnpm 12 — both pinned in `mise.toml`,
+- TypeScript 7 (strict), Node 26 and pnpm 12 — both pinned in `mise.toml`,
   never global; `mise install` provides them. `pnpm exec` for CLI tools
   (`tsx`, `oxlint`, `vitest`, …). `packageManager` and `engines.node` in
   `package.json` must match `mise.toml`; `scripts/toolchain-pins.spec.ts`
   fails when they drift. There is no `.nvmrc`.
 - Next.js 16 (App Router, Turbopack dev, webpack build), React 19.
 - shadcn/ui (Radix), Tailwind v4, lucide-react, RHF 7 + Zod 4;
-  TanStack Query 5; Vitest 4
+  TanStack Query 5; Vitest 5
 - `shadcn` itself is **not** a dependency and must not become one. Add
   components with `pnpm dlx shadcn@latest add <component>`; its Tailwind
   stylesheet is vendored at `src/app/shadcn.css`. The package is the CLI, and
@@ -189,3 +189,11 @@ pnpm run format               # Prettier write (format:check = no write)
 - When editing a line, confirm nearby comments are still accurate.
 - Refactor with confidence — tests, types, and review catch mistakes. Update
   or remove tests to match the new structure; no orphaned tests or code.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

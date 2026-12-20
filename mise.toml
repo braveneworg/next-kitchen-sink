@@ -10,5 +10,5 @@
 # pnpm-workspace.yaml turns that off so GitHub's dependency graph can read the
 # lockfile — so this file is what actually selects the pnpm that runs.
 [tools]
-node = "24.21.0"
-pnpm = "12.10.1"
+node = "26.15.1"
+pnpm = "12.30.1"

@@ -20,3 +20,10 @@ allowBuilds:
   # tsx (used by test:coverage:check) fails to start without it.
   esbuild: true
   unrs-resolver: true
+# These two were adopted on the day they were published, inside pnpm's one-day
+# cool-down, so a fresh install fails without an exception. Exact versions only,
+# so later releases still wait. Delete the whole block once both are a day old:
+# any time after 2026-12-21 15:30 UTC.
+minimumReleaseAgeExclude:
+  - lint-staged@17.7.1
+  - react-resizable-panels@4.27.6

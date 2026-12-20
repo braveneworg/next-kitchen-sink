@@ -22,7 +22,7 @@ const htmlDomParserClient = require.resolve('html-dom-parser/lib/client/html-to-
 // native addon (`sharp` and friends), which vmThreads cannot reliably load.
 // Add a project alongside the two below, scoped tightly to those spec files:
 //
-//   { extends: true, test: { name: 'jsdom-forks', environment: 'happy-dom',
+//   { extends: true, test: { name: 'happy-dom-forks', environment: 'happy-dom',
 //     pool: 'forks', include: ['**/my-parser.spec.tsx'] } }
 
 // https://vitejs.dev/config/
@@ -37,7 +37,7 @@ export default defineConfig((): ViteUserConfig => {
     // Cache directory for faster subsequent builds
     cacheDir: 'node_modules/.vite',
 
-    // Optimize build for faster test startup. Vite 8 / Vitest 4 transform with
+    // Optimize build for faster test startup. Vite 8 / Vitest 5 transform with
     // oxc, not esbuild — an `esbuild` block here is silently ignored ("Both
     // esbuild and oxc options were set…"). Keep the target in sync with
     // tsconfig's `target`.
@@ -49,12 +49,11 @@ export default defineConfig((): ViteUserConfig => {
       root: import.meta.dirname,
       silent: withCoverage ? false : 'passed-only', // Silence test output when not collecting coverage
       name: packageJson.name,
-      // Use Vitest 4 workspace projects to split .spec.ts (node) and .spec.tsx
+      // Use Vitest 5 workspace projects to split .spec.ts (node) and .spec.tsx
       // (happy-dom). Pure TypeScript spec files run in the lightweight Node
       // environment; skipping DOM init saves 1–3s wall clock. The .spec.ts files
-      // that DO need DOM opt back in via a `// @vitest-environment jsdom` comment
-      // at the top (jsdom is retained for those explicit opt-ins, which is why
-      // setupTests.ts still carries its jsdom-specific shims).
+      // that DO need DOM opt back in via a `// @vitest-environment happy-dom`
+      // comment at the top.
       //
       // Every project below declares its own `environment`, so there is no root
       // `environment` key: projects replace root test discovery entirely, and a
@@ -141,19 +140,7 @@ export default defineConfig((): ViteUserConfig => {
       // vi.clearAllMocks() in afterEach but eliminates the hook call overhead.
       clearMocks: true,
 
-      // Optimize dependency pre-bundling
       deps: {
-        optimizer: {
-          web: {
-            include: [
-              '@testing-library/react',
-              '@testing-library/jest-dom',
-              '@testing-library/user-event',
-              'react',
-              'react-dom',
-            ],
-          },
-        },
         // Inline small dependencies for faster loading
         interopDefault: true,
       },
@@ -191,7 +178,7 @@ export default defineConfig((): ViteUserConfig => {
         // already unreachable, so excluding it would be decoration.
         include: ['src/**/*.{ts,tsx}'],
 
-        // Vitest 4's `coverageConfigDefaults.exclude` is `[]` — nothing is
+        // Vitest 5's `coverageConfigDefaults.exclude` is `[]` — nothing is
         // inherited, so this list is the whole list. An entry earns its place
         // only if it can match a `.ts`/`.tsx` file under `src/`.
         // `vitest.config.spec.ts` fails on any entry that cannot.
@@ -210,7 +197,7 @@ export default defineConfig((): ViteUserConfig => {
           'src/components/ui/**',
 
           // Root layout — module-level code (env validation, HTTPS warning)
-          // is not testable in jsdom/node environments. Anchored at `src/app`
+          // is not testable in happy-dom/node environments. Anchored at `src/app`
           // rather than `**/app/layout.tsx`, which would also swallow a
           // legitimate `src/features/app/layout.tsx`.
           'src/app/layout.tsx',
