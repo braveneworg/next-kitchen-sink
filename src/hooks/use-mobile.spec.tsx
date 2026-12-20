@@ -1,4 +1,5 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, render, renderHook } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 
 import { MOBILE_BREAKPOINT, useIsMobile } from './use-mobile';
 
@@ -35,6 +36,8 @@ const mockMatchMedia = () => {
 const setViewportWidth = (width: number) => {
   Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: width });
 };
+
+const WidthProbe = () => <>{String(useIsMobile())}</>;
 
 describe('useIsMobile', () => {
   it('reports false for a viewport wider than the breakpoint', () => {
@@ -79,6 +82,36 @@ describe('useIsMobile', () => {
     expect(result.current).toBe(true);
   });
 
+  it('reports the real width on the first client-only render', () => {
+    mockMatchMedia();
+    setViewportWidth(375);
+    const renders: boolean[] = [];
+
+    renderHook(() => renders.push(useIsMobile()));
+
+    expect(renders).not.toContain(false);
+  });
+
+  it('reports false during server rendering, where there is no viewport', () => {
+    setViewportWidth(375);
+
+    expect(renderToString(<WidthProbe />)).toBe('false');
+  });
+
+  it('corrects the server value after hydrating on a narrow client', () => {
+    mockMatchMedia();
+    setViewportWidth(375);
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(<WidthProbe />);
+
+    render(<WidthProbe />, { container, hydrate: true });
+
+    expect(container).toHaveTextContent('true');
+    expect(consoleError).not.toHaveBeenCalled();
+    consoleError.mockRestore();
+  });
+
   it('removes its change listener on unmount', () => {
     const { addEventListener, removeEventListener } = mockMatchMedia();
     setViewportWidth(1024);
@@ -88,6 +121,6 @@ describe('useIsMobile', () => {
 
     unmount();
 
-    expect(removeEventListener).toHaveBeenCalledWith('change', expect.any(Function));
+    expect(removeEventListener.mock.calls).toEqual(addEventListener.mock.calls);
   });
 });
