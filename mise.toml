@@ -11,4 +11,4 @@
 # lockfile — so this file is what actually selects the pnpm that runs.
 [tools]
 node = "26.15.1"
-pnpm = "12.10.1"
+pnpm = "12.30.1"

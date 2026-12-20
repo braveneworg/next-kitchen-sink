@@ -57,7 +57,7 @@ Also included and ready to use: `recharts` (charts), `embla-carousel-react` (car
 | ------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **mise**     | any       | Installs the two below. See [mise.jdx.dev](https://mise.jdx.dev/getting-started.html).                                                             |
 | **Node.js**  | `26.15.1` | Pinned in `mise.toml`. `engines.node` records the same floor but pnpm does not enforce it, so use mise, not a global install.                      |
-| **pnpm**     | `12.10.1` | Pinned in `mise.toml`, and in `packageManager` for corepack. pnpm does not enforce the pin itself (`pmOnFail: ignore`, see `pnpm-workspace.yaml`). |
+| **pnpm**     | `12.30.1` | Pinned in `mise.toml`, and in `packageManager` for corepack. pnpm does not enforce the pin itself (`pmOnFail: ignore`, see `pnpm-workspace.yaml`). |
 | **gitleaks** | any       | _Optional but recommended._ The pre-commit hook scans staged changes for secrets and warns (does not fail) if gitleaks is missing.                 |
 
 ## Getting started
