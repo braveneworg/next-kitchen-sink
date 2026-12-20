@@ -1,8 +1,5 @@
 # Claude Code
 
-Read [~/.config/agents/AGENTS.md](~/.config/agents/AGENTS.md) before doing
-anything — it governs how to work overall, interact, and manage sessions.
-
 @AGENTS.md
 
 Load lessons (`docs/lessons/<category>/`) and nested directory `AGENTS.md`
