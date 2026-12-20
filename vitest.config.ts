@@ -140,19 +140,7 @@ export default defineConfig((): ViteUserConfig => {
       // vi.clearAllMocks() in afterEach but eliminates the hook call overhead.
       clearMocks: true,
 
-      // Optimize dependency pre-bundling
       deps: {
-        optimizer: {
-          client: {
-            include: [
-              '@testing-library/react',
-              '@testing-library/jest-dom',
-              '@testing-library/user-event',
-              'react',
-              'react-dom',
-            ],
-          },
-        },
         // Inline small dependencies for faster loading
         interopDefault: true,
       },

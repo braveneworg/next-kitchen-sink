@@ -17,6 +17,8 @@ describe('setupTests', () => {
       <form
         onSubmit={(event) => {
           event.preventDefault();
+          // Safe: React types nativeEvent as a bare Event, but a submit handler
+          // only ever receives the browser's SubmitEvent.
           submitters.push((event.nativeEvent as SubmitEvent).submitter);
         }}
       >
@@ -30,10 +32,11 @@ describe('setupTests', () => {
     expect(submitters).toEqual([save]);
   });
 
-  it('measures a Range without throwing', () => {
-    const range = document.createRange();
+  it('reports no client rects for an empty Range', () => {
+    expect(document.createRange().getClientRects()).toHaveLength(0);
+  });
 
-    expect(range.getClientRects()).toHaveLength(0);
-    expect(range.getBoundingClientRect().width).toBe(0);
+  it('reports a zero-width bounding rect for an empty Range', () => {
+    expect(document.createRange().getBoundingClientRect().width).toBe(0);
   });
 });
