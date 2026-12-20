@@ -1,6 +1,6 @@
 # Agent & Contributor Guidelines
 
-Last updated: 2026-10-10
+Last updated: 2026-12-20
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -83,7 +83,7 @@ before continuing, so it never happens again.
 
 Versions track `package.json` — update this block when they change.
 
-- TypeScript 7 (strict), Node 24 and pnpm 12 — both pinned in `mise.toml`,
+- TypeScript 7 (strict), Node 26 and pnpm 12 — both pinned in `mise.toml`,
   never global; `mise install` provides them. `pnpm exec` for CLI tools
   (`tsx`, `oxlint`, `vitest`, …). `packageManager` and `engines.node` in
   `package.json` must match `mise.toml`; `scripts/toolchain-pins.spec.ts`
