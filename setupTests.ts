@@ -90,7 +90,7 @@ class MockIntersectionObserver {
 }
 global.IntersectionObserver = MockIntersectionObserver;
 
-// React, jest-dom matchers, cleanup, and window polyfills are only needed in jsdom.
+// React, jest-dom matchers, cleanup, and window polyfills are only needed in happy-dom.
 // node-env tests (*.spec.ts — server actions, API routes, repos, services, utils, schemas)
 // skip this block entirely, avoiding ~0.4–0.6s of import overhead per file across
 // the ~150 server-side spec files that never touch the DOM.
@@ -128,45 +128,8 @@ if (typeof window !== 'undefined') {
     })),
   });
 
-  // Suppress noisy jsdom "Not implemented" jsdomErrors for APIs jsdom lacks but
-  // that unit tests don't meaningfully exercise:
-  //   - navigation: window.location.href assignments / anchor target="_blank".
-  //   - HTMLFormElement.prototype.requestSubmit: fired when a submit <button>
-  //     inside a <form> is clicked. jsdom routes this through its internal impl
-  //     (_doRequestSubmit), which throws and bypasses the prototype polyfill below.
-  // These spam stderr and can fail CI with a non-zero exit; every other message
-  // still surfaces. jsdom emits them via both console.error and the virtualConsole
-  // (process.stderr), so guard both channels with one shared matcher.
-  const SUPPRESSED_JSDOM_ERRORS = [
-    'Not implemented: navigation',
-    'Not implemented: HTMLFormElement.prototype.requestSubmit',
-  ];
-  const isSuppressedJsdomError = (text: string): boolean =>
-    SUPPRESSED_JSDOM_ERRORS.some((needle) => text.includes(needle));
-
-  const originalConsoleError = console.error;
-  console.error = (...args: unknown[]) => {
-    const message = typeof args[0] === 'string' ? args[0] : String(args[0]);
-    if (isSuppressedJsdomError(message)) {
-      return;
-    }
-    originalConsoleError.call(console, ...args);
-  };
-
-  // Mock window.open to prevent jsdom navigation errors from anchor clicks with target="_blank"
+  // Mock window.open so a test can assert on it without opening a real window
   window.open = vi.fn();
-
-  // jsdom fires the errors above via _virtualConsole.emit("jsdomError"), which
-  // bypasses the console.error override (its listener was bound before ours).
-  // Catch that channel by filtering process.stderr.write for the same messages.
-  const originalStderrWrite = process.stderr.write.bind(process.stderr);
-  process.stderr.write = ((...args: Parameters<typeof process.stderr.write>) => {
-    const chunk = args[0];
-    if (typeof chunk === 'string' && isSuppressedJsdomError(chunk)) {
-      return true;
-    }
-    return originalStderrWrite(...args);
-  }) as typeof process.stderr.write;
 
   // Mock scrollTo for scroll-based components
   Object.defineProperty(window, 'scrollTo', {
@@ -174,52 +137,8 @@ if (typeof window !== 'undefined') {
     value: vi.fn(),
   });
 
-  // Mock scrollIntoView for JSDOM
+  // Mock scrollIntoView so a test can assert on it
   Element.prototype.scrollIntoView = vi.fn();
-
-  // Polyfill Range rect methods, which jsdom leaves undefined. Rich-text
-  // editors and any code doing selection math build a Range and call
-  // getClientRects()/getBoundingClientRect() on it; without these it throws
-  // "target.getClientRects is not a function", often asynchronously after the
-  // test has finished — an unhandled exception that fails the whole shard.
-  // Empty rects are correct here: jsdom has no layout, and callers typically
-  // fall through to getBoundingClientRect() when getClientRects() is empty.
-  const emptyDomRect: DOMRect = {
-    x: 0,
-    y: 0,
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    width: 0,
-    height: 0,
-    toJSON: () => ({}),
-  };
-  Range.prototype.getClientRects = vi.fn(
-    () =>
-      ({
-        length: 0,
-        item: () => null,
-        [Symbol.iterator]: [][Symbol.iterator].bind([]),
-      }) as unknown as DOMRectList
-  );
-  Range.prototype.getBoundingClientRect = vi.fn(() => emptyDomRect);
-
-  // Override HTMLFormElement.requestSubmit for jsdom (jsdom@26 defines it but throws
-  // "Not implemented" when called). Use Object.defineProperty because jsdom may
-  // define the property as non-writable, making plain assignment silently fail.
-  Object.defineProperty(HTMLFormElement.prototype, 'requestSubmit', {
-    configurable: true,
-    writable: true,
-    value: function requestSubmit(submitter?: HTMLElement) {
-      if (submitter) {
-        const submitEvent = new Event('submit', { bubbles: true, cancelable: true });
-        this.dispatchEvent(submitEvent);
-      } else {
-        this.submit();
-      }
-    },
-  });
 
   // Mock HTMLCanvasElement.getContext for components that use canvas
   // (e.g., chart libraries, image processing, etc.)

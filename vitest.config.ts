@@ -22,7 +22,7 @@ const htmlDomParserClient = require.resolve('html-dom-parser/lib/client/html-to-
 // native addon (`sharp` and friends), which vmThreads cannot reliably load.
 // Add a project alongside the two below, scoped tightly to those spec files:
 //
-//   { extends: true, test: { name: 'jsdom-forks', environment: 'happy-dom',
+//   { extends: true, test: { name: 'happy-dom-forks', environment: 'happy-dom',
 //     pool: 'forks', include: ['**/my-parser.spec.tsx'] } }
 
 // https://vitejs.dev/config/
@@ -52,9 +52,8 @@ export default defineConfig((): ViteUserConfig => {
       // Use Vitest 4 workspace projects to split .spec.ts (node) and .spec.tsx
       // (happy-dom). Pure TypeScript spec files run in the lightweight Node
       // environment; skipping DOM init saves 1–3s wall clock. The .spec.ts files
-      // that DO need DOM opt back in via a `// @vitest-environment jsdom` comment
-      // at the top (jsdom is retained for those explicit opt-ins, which is why
-      // setupTests.ts still carries its jsdom-specific shims).
+      // that DO need DOM opt back in via a `// @vitest-environment happy-dom`
+      // comment at the top.
       //
       // Every project below declares its own `environment`, so there is no root
       // `environment` key: projects replace root test discovery entirely, and a
@@ -210,7 +209,7 @@ export default defineConfig((): ViteUserConfig => {
           'src/components/ui/**',
 
           // Root layout — module-level code (env validation, HTTPS warning)
-          // is not testable in jsdom/node environments. Anchored at `src/app`
+          // is not testable in happy-dom/node environments. Anchored at `src/app`
           // rather than `**/app/layout.tsx`, which would also swallow a
           // legitimate `src/features/app/layout.tsx`.
           'src/app/layout.tsx',

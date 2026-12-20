@@ -42,7 +42,7 @@ meaningful from the first run without failing the moment an uncovered line appea
 | Icons        | [lucide-react](https://lucide.dev)                                                                  |
 | Server state | [TanStack Query 5](https://tanstack.com/query) + devtools                                           |
 | Forms        | [React Hook Form 7](https://react-hook-form.com) + [Zod 4](https://zod.dev)                         |
-| Testing      | [Vitest 4](https://vitest.dev), Testing Library, happy-dom/jsdom, v8 coverage                       |
+| Testing      | [Vitest 4](https://vitest.dev), Testing Library, happy-dom, v8 coverage                             |
 | Linting      | [oxlint 1](https://oxc.rs) — **not** ESLint (see [Why oxlint](#why-oxlint-and-not-eslint))          |
 | Formatting   | [Prettier 3](https://prettier.io) + `prettier-plugin-tailwindcss`                                   |
 | Git hooks    | [Husky 9](https://typicode.github.io/husky), lint-staged, commitlint (Conventional Commits)         |
