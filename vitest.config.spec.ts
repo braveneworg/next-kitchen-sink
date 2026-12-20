@@ -114,7 +114,7 @@ describe('coverage.exclude', () => {
     '**/types/**',
   ]);
 
-  // `coverage.include` is `src/**/*.{ts,tsx}` and Vitest 4's
+  // `coverage.include` is `src/**/*.{ts,tsx}` and Vitest 5's
   // `coverageConfigDefaults.exclude` is `[]`, so nothing is inherited: an entry
   // that cannot match a `.ts`/`.tsx` file under `src/` excludes nothing from
   // anything. Such entries read as protection that isn't there.

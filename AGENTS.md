@@ -90,7 +90,7 @@ Versions track `package.json` — update this block when they change.
   fails when they drift. There is no `.nvmrc`.
 - Next.js 16 (App Router, Turbopack dev, webpack build), React 19.
 - shadcn/ui (Radix), Tailwind v4, lucide-react, RHF 7 + Zod 4;
-  TanStack Query 5; Vitest 4
+  TanStack Query 5; Vitest 5
 - `shadcn` itself is **not** a dependency and must not become one. Add
   components with `pnpm dlx shadcn@latest add <component>`; its Tailwind
   stylesheet is vendored at `src/app/shadcn.css`. The package is the CLI, and

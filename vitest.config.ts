@@ -37,7 +37,7 @@ export default defineConfig((): ViteUserConfig => {
     // Cache directory for faster subsequent builds
     cacheDir: 'node_modules/.vite',
 
-    // Optimize build for faster test startup. Vite 8 / Vitest 4 transform with
+    // Optimize build for faster test startup. Vite 8 / Vitest 5 transform with
     // oxc, not esbuild — an `esbuild` block here is silently ignored ("Both
     // esbuild and oxc options were set…"). Keep the target in sync with
     // tsconfig's `target`.
@@ -49,7 +49,7 @@ export default defineConfig((): ViteUserConfig => {
       root: import.meta.dirname,
       silent: withCoverage ? false : 'passed-only', // Silence test output when not collecting coverage
       name: packageJson.name,
-      // Use Vitest 4 workspace projects to split .spec.ts (node) and .spec.tsx
+      // Use Vitest 5 workspace projects to split .spec.ts (node) and .spec.tsx
       // (happy-dom). Pure TypeScript spec files run in the lightweight Node
       // environment; skipping DOM init saves 1–3s wall clock. The .spec.ts files
       // that DO need DOM opt back in via a `// @vitest-environment happy-dom`
@@ -143,7 +143,7 @@ export default defineConfig((): ViteUserConfig => {
       // Optimize dependency pre-bundling
       deps: {
         optimizer: {
-          web: {
+          client: {
             include: [
               '@testing-library/react',
               '@testing-library/jest-dom',
@@ -190,7 +190,7 @@ export default defineConfig((): ViteUserConfig => {
         // already unreachable, so excluding it would be decoration.
         include: ['src/**/*.{ts,tsx}'],
 
-        // Vitest 4's `coverageConfigDefaults.exclude` is `[]` — nothing is
+        // Vitest 5's `coverageConfigDefaults.exclude` is `[]` — nothing is
         // inherited, so this list is the whole list. An entry earns its place
         // only if it can match a `.ts`/`.tsx` file under `src/`.
         // `vitest.config.spec.ts` fails on any entry that cannot.
